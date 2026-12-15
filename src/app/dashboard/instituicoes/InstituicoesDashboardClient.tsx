@@ -15,6 +15,7 @@ import {
 import { GetCampuses, type CampusRow } from "@/services/dashboardService";
 import NovaInstituicaoDialog from "@/components/instituicoes/NovaInstituicaoDialog";
 import EditarInstituicaoDialog from "@/components/instituicoes/EditarInstituicaoDialog";
+import ExcluirInstituicaoDialog from "@/components/instituicoes/ExcluirInstituicaoDialog";
 
 export default function InstituicoesDashboardClient() {
   const [campuses, setCampuses] = useState<CampusRow[]>([]);
@@ -23,6 +24,7 @@ export default function InstituicoesDashboardClient() {
   const [error, setError] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [campusToEdit, setCampusToEdit] = useState<CampusRow | null>(null);
+  const [campusToDelete, setCampusToDelete] = useState<CampusRow | null>(null);
 
   useEffect(() => {
     async function loadCampuses() {
@@ -84,6 +86,16 @@ export default function InstituicoesDashboardClient() {
           setCampusToEdit(null);
         }}
       />
+      <ExcluirInstituicaoDialog
+        key={campusToDelete?.id ?? "delete-closed"}
+        campus={campusToDelete}
+        open={campusToDelete !== null}
+        onOpenChange={(open) => { if (!open) setCampusToDelete(null); }}
+        onDeleted={(id) => {
+          setCampuses((current) => current.filter((item) => item.id !== id));
+          setCampusToDelete(null);
+        }}
+      />
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -131,7 +143,7 @@ export default function InstituicoesDashboardClient() {
                       }}>
                         <Pencil className="size-4" />
                       </Button>
-                      <Button type="button" variant="ghost" size="icon-sm" className="text-destructive hover:text-destructive" aria-label={`Excluir ${campus.name}`} title="Excluir instituição">
+                      <Button type="button" variant="ghost" size="icon-sm" className="text-destructive hover:text-destructive" aria-label={`Excluir ${campus.name}`} title="Excluir instituição" onClick={() => setCampusToDelete(campus)}>
                         <Trash2 className="size-4" />
                       </Button>
                     </div>
