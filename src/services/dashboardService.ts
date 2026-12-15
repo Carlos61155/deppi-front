@@ -102,3 +102,13 @@ export async function CreateCampus(data: CreateCampusInput): Promise<CampusRow> 
   const response = await api.post<CampusRow>("/campus", data);
   return response.data;
 }
+
+export type UpdateCampusInput = Partial<Omit<CreateCampusInput, "code">>;
+
+export async function UpdateCampus(
+  id: string,
+  data: UpdateCampusInput,
+): Promise<CampusRow> {
+  const response = await api.put<CampusRow>(`/campus/${id}`, data);
+  return response.data;
+}
