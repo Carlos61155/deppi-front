@@ -112,3 +112,7 @@ export async function UpdateCampus(
   const response = await api.put<CampusRow>(`/campus/${id}`, data);
   return response.data;
 }
+
+export async function DeleteCampus(id: string): Promise<void> {
+  await api.delete(`/campus/${id}`);
+}
