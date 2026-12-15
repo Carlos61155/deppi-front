@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { GetCampuses, type CampusRow } from "@/services/dashboardService";
 import NovaInstituicaoDialog from "@/components/instituicoes/NovaInstituicaoDialog";
+import EditarInstituicaoDialog from "@/components/instituicoes/EditarInstituicaoDialog";
 
 export default function InstituicoesDashboardClient() {
   const [campuses, setCampuses] = useState<CampusRow[]>([]);
@@ -21,6 +22,7 @@ export default function InstituicoesDashboardClient() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [campusToEdit, setCampusToEdit] = useState<CampusRow | null>(null);
 
   useEffect(() => {
     async function loadCampuses() {
@@ -72,6 +74,16 @@ export default function InstituicoesDashboardClient() {
         onOpenChange={setDialogOpen}
         onCreated={(campus) => setCampuses((current) => [campus, ...current])}
       />
+      <EditarInstituicaoDialog
+        key={campusToEdit?.id ?? "closed"}
+        campus={campusToEdit}
+        open={campusToEdit !== null}
+        onOpenChange={(open) => { if (!open) setCampusToEdit(null); }}
+        onUpdated={(updated) => {
+          setCampuses((current) => current.map((item) => item.id === updated.id ? updated : item));
+          setCampusToEdit(null);
+        }}
+      />
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -114,7 +126,9 @@ export default function InstituicoesDashboardClient() {
                   <TableCell className="px-4 font-mono text-xs">{campus.code}</TableCell>
                   <TableCell className="px-3">
                     <div className="flex justify-end gap-1">
-                      <Button type="button" variant="ghost" size="icon-sm" aria-label={`Editar ${campus.name}`} title="Editar instituição">
+                      <Button type="button" variant="ghost" size="icon-sm" aria-label={`Editar ${campus.name}`} title="Editar instituição" onClick={() => {
+                        setCampusToEdit(campus);
+                      }}>
                         <Pencil className="size-4" />
                       </Button>
                       <Button type="button" variant="ghost" size="icon-sm" className="text-destructive hover:text-destructive" aria-label={`Excluir ${campus.name}`} title="Excluir instituição">

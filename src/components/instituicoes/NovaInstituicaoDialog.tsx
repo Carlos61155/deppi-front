@@ -121,7 +121,7 @@ export default function NovaInstituicaoDialog({
             )}
           </div>
 
-          <DialogFooter className="px-6 py-4">
+          <DialogFooter className="mx-0 mb-0 flex-row justify-end gap-2 rounded-b-xl border-t bg-background px-6 py-4">
             <Button type="button" variant="outline" disabled={saving} onClick={() => handleOpenChange(false)}>
               Cancelar
             </Button>
